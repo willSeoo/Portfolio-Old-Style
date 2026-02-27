@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  cursor: url("/src/assets/arrow.cur"), auto;
+}
+
+a, button, [role="button"], .cursor-pointer {
+  cursor: url("/src/assets/link.cur"), pointer;
+}
+
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'VT323', monospace;
+  overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND CONTAINER
+========================= */
+
+.app-container {
+  min-height: 100dvh; /* stabil mobile */
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================
+   WINDOW
+========================= */
+
+.window {
+  width: 900px;
+  max-width: 95%;
+  height: 550px;
+
+  background: #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.window-header {
+  background: linear-gradient(to right, #000080, #0000cc);
+  color: white;
+  padding: 10px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+}
+
+.window-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden; /* supaya sidebar ga ikut scroll */
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 200px;
+  background: #dcdcdc;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  border-right: 2px solid #999;
+}
+
+.nav-button {
+  padding: 10px;
+  background: #e0e0e0;
+  border: 2px solid #999;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.1s;
+  box-shadow: 3px 3px 0px #888;
+}
+
+.nav-button:hover {
+  transform: translate(2px,2px);
+  box-shadow: 1px 1px 0px #666;
+}
+
+.nav-button.active {
+  background: #000080;
+  color: white;
+  box-shadow: inset 3px 3px 0px #000;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  background: #fff;
+  min-height: 0; /* ← TAMBAH INI JUGA */
+  
+}
+
+/* =========================
+   DECOR
+========================= */
+
+.decor {
+  position: absolute;
+  font-size: 80px;
+  color: #ffffff;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decor-top {
+  top: 40px;
+  right: 60px;
+}
+
+.decor-bottom {
+  bottom: 40px;
+  left: 60px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .window {
+    width: 90%;
+    height: 85vh;
+  }
+
+  .window-body {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    border-right: none;
+    border-bottom: 2px solid #999;
+    position: sticky;
+    top: 0;
+    background: #dcdcdc;
+    z-index: 5;
+  }
+
+  .nav-button {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .decor {
+    font-size: 50px;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;   /* ← ganti ini */
+    align-items: center;
+    gap: 12px;                 /* kasih jarak manual */
+    padding: 12px;
+    border-right: none;
+    border-bottom: 2px solid #999;
+    position: sticky;
+    top: 0;
+    background: #dcdcdc;
+    z-index: 5;
+  }
+
+}
+
+
+.window-body {
+  flex: 1;
+  display: flex;
+  min-height: 0; /* ← INI WAJIB */
+}
+
+
+/* =========================
+   PIXEL OLD SCHOOL SCROLLBAR
+========================= */
+
+.content::-webkit-scrollbar {
+  width: 16px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: #c0c0c0; /* classic grey */
+  border-left: 2px solid #808080;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: #000080; /* old windows blue */
+  image-rendering: pixelated;
+  border: 2px solid #c0c0c0;
+  box-shadow: 
+    inset -2px -2px 0px #000040,
+    inset 2px 2px 0px #4040ff;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: #0000cc;
+}
