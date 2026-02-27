@@ -4,7 +4,7 @@ export default function Sidebar({ active, setActive }) {
     "profile",
     "work",
     "archive",
-    "links",
+    "books",
     "guestbook"
   ];
 

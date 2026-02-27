@@ -8,7 +8,9 @@ export default function Window() {
   return (
     <div className="window">
       <div className="window-header">
-        Portofolio.exe
+        <span className="floating-title text-lg">
+          Portofolio.exe
+        </span>
       </div>
 
       {/* <div className="decor-top">★</div>
@@ -16,7 +18,7 @@ export default function Window() {
 
       <div className="window-body">
         <Sidebar active={active} setActive={setActive}/>
-        <Content active={active}/>
+        <Content active={active} setActive={setActive} />
       </div>
     </div>
   );

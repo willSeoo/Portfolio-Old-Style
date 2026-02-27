@@ -145,7 +145,7 @@ export default function Profile() {
           <a
             href="https://github.com/willSeoo"
             target="_blank"
-            className="hover:underline"
+            className="hover:underline text-[#0000FF]"
           >
             GitHub
           </a>
@@ -153,14 +153,14 @@ export default function Profile() {
           <a
             href="https://www.linkedin.com/"
             target="_blank"
-            className="hover:underline"
+            className="hover:underline text-[#0000FF]"
           >
             LinkedIn
           </a>
 
           <button
             onClick={copyEmail}
-            className="hover:underline cursor-pointer"
+            className="hover:underline cursor-pointer text-[#0000FF]"
           >
             Email
           </button>

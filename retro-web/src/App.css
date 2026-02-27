@@ -54,8 +54,8 @@ body {
 
   background: #f0f0f0;
   border-radius: 12px;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.5);
-
+  box-shadow: 0 30px 20px rgba(0,0,0,0.5);
+  /* box-shadow: 8px 25px 10px rgba(0,0,0,0.35); */
   display: flex;
   flex-direction: column;
 
@@ -68,8 +68,11 @@ body {
   background: linear-gradient(to right, #000080, #0000cc);
   color: white;
   padding: 10px;
+   height: 36px;  
   font-family: 'Press Start 2P', cursive;
   font-size: 12px;
+  position: relative;
+  overflow: visible;
 }
 
 .window-body {
@@ -136,18 +139,37 @@ body {
   position: absolute;
   font-size: 80px;
   color: #ffffff;
-  z-index: 1;
+  z-index: 100;
   pointer-events: none;
+
+  animation: spin 8s linear infinite;
+}
+
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .decor-top {
-  top: 40px;
-  right: 60px;
+  top:30px;
+  right: 10px;
 }
 
 .decor-bottom {
   bottom: 40px;
   left: 60px;
+}
+@media (min-width: 768px) {
+  .decor-top {
+     /* ini buat tablet & desktop */
+    top:30px;
+    right: 150px;
+  }
 }
 
 /* =========================
@@ -240,4 +262,105 @@ body {
 
 .content::-webkit-scrollbar-thumb:hover {
   background: #0000cc;
+}
+
+
+
+.notice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px; /* ini bikin whitespace mobile */
+  z-index: 9999;
+}
+
+.notice-window {
+  width: 100%;
+  max-width: 420px; /* biar ga kepenuhan di mobile */
+  background: #c0c0c0;
+  border: 2px solid black;
+  box-shadow: 4px 4px 0px black;
+  font-family: "Courier New", monospace;
+}
+
+/* ANIMASI LEBIH HALUS & LAMBAT */
+.bounce {
+  animation: floatBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes floatBounce {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.notice-header {
+  background: #000080;
+  color: white;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.notice-body {
+  padding: 16px;
+  font-size: 13px;
+  color: black;
+  line-height: 1.6;
+}
+
+.notice-shortcuts {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.notice-shortcuts div {
+  border: 2px inset white;
+  padding: 4px 10px;
+  background: #e0e0e0;
+  font-weight: bold;
+}
+
+.notice-footer {
+  padding: 12px;
+  text-align: right;
+}
+
+.notice-footer button {
+  padding: 4px 14px;
+  border: 2px outset white;
+  background: #e0e0e0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.notice-footer button:active {
+  border: 2px inset white;
+  
+}
+
+/* animasi text */
+.floating-title {
+  display: inline-block;
+  margin-left: 20px;
+  margin-top: 8px;
+  position: relative;
+  animation: floatTitle 4s ease-in-out infinite;
+
+  /* drop shadow retro */
+  text-shadow: 
+    2px 2px 0px black,
+    3px 3px 3px rgba(0,0,0,0.4);
+}
+
+/* animasi naik lebih tinggi */
+@keyframes floatTitle {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-12px); } /* ini bikin keluar window dikit */
+  100% { transform: translateY(0px); }
 }
