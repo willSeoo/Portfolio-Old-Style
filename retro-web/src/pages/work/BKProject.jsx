@@ -101,7 +101,7 @@ export default function BKProject({ dark }) {
 
       {/* CONTEXT */}
       <section className="max-w-3xl mx-auto space-y-2 -mt-10">
-        <h2 className={`text-base font-medium ${dark ? "text-white/80" : "text-black"}`}>
+        <h2 className={`text-base font-bold ${dark ? "text-white/80" : "text-black"}`}>
           Context
         </h2>
 
@@ -119,7 +119,7 @@ export default function BKProject({ dark }) {
 
       {/* PROBLEM */}
       <section className="max-w-3xl mx-auto space-y-2 -mt-12">
-        <h2 className={`text-base font-medium ${dark ? "text-white/80" : "text-black"}`}>
+        <h2 className={`text-base font-bold ${dark ? "text-white/80" : "text-black"}`}>
           Problem
         </h2>
 
@@ -174,7 +174,7 @@ export default function BKProject({ dark }) {
 
       {/* DESIGN DECISION */}
 <section className="max-w-3xl mx-auto space-y-3 -mt-6">
-  <h2 className={`text-base font-medium ${dark ? "text-white/80" : "text-black"}`}>
+  <h2 className={`text-base font-bold ${dark ? "text-white/80" : "text-black"}`}>
     Design Decisions
   </h2>
 
@@ -207,7 +207,7 @@ export default function BKProject({ dark }) {
       {/* note: The question */}
 <section className="max-w-3xl mx-auto space-y-3 md:-mt-4 -mt-6 -mb-16">
   <h1
-    className={`text-base font-medium ${
+    className={`text-base font-bold ${
       dark ? "text-white/85" : "text-black"
     }`}
   >

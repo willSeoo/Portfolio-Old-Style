@@ -53,7 +53,7 @@ export default function Books() {
 
   return (
     <div className="p-6">
-      <h1 className="text-lg mb-6">MY BOOKS ARCHIVE...</h1>
+      <h1 className="text-lg mb-6 margin-bawah">MY BOOKS ARCHIVE...</h1>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 ">
 
@@ -65,10 +65,10 @@ export default function Books() {
           >
             <img
               src={book.cover}
-              className="w-45 h-64 object-cover border group-hover:scale-101 transition"
+              className="md:w-45 md:h-64 w-34 h-50 object-cover border group-hover:scale-101 transition"
             />
 
-            <div className="mt-2 max-w-45 text-sm font-medium truncate">
+            <div className="mt-2 md:max-w-45 max-w-34 text-sm font-medium truncate">
               {book.title}
             </div>
 

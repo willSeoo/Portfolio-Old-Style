@@ -68,12 +68,12 @@ export default function Profile() {
 
         {/* TEXT */}
         <div className="flex-1">
-          <h1 className="text-2xl font-bold mb-4">
+          <h1 className="md:text-3xl text-xl  font-bold mb-4">
             Hey, I'm Will <span className="text-sm md:text-2xl">⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ</span>
           </h1>
 
-          <p className="text-neutral-600 leading-4 mt-2">
-            <span className="text-yellow-600">UI/UX – Product Designer</span> with a background in Graphic Design and Information Systems, combining visual sensibility with structured, systems-driven thinking. Focused on design thinking, UX strategy, and delivering thoughtful digital experiences through research, problem framing, and iterative design. Experienced in translating complex requirements into clear, user-centered interfaces while maintaining strong visual execution and consistency. Passionate about building products that are not only aesthetically refined, but also functional, scalable, and aligned with real user needs and business goals.
+          <p className="text-neutral-600 leading-4 md:text-xl text-md  mt-2">
+            <span className="text-yellow-600">UI/UX – Product Designer</span> with a background in Graphic Design and Information Systems, combining visual sensibility with structured, systems-driven thinking. <span  className="text-yellow-600">Focused on design thinking, UX strategy, and delivering thoughtful digital experiences through research, problem framing, and iterative design.</span> Experienced in translating complex requirements into clear, user-centered interfaces while maintaining strong visual execution and consistency. Passionate about building products that are not only aesthetically refined, but also functional, scalable, and aligned with real user needs and business goals. also a Book lover ^⎚-⎚^.
           </p>
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function Profile() {
     <br />
 
       {/* ================= EXPERIENCE ================= */}
-      <div className="mt-22">
+      <div className="experience-title">
         <h2 className="text-2xl text-yellow-500 font-bold mb-6 border-b pb-2">
           Experience
         </h2>

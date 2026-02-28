@@ -102,7 +102,7 @@ function CardContent({ item }) {
       </div>
 
       <div className="p-3 border-t">
-        <p className="text-sm font-medium">
+        <p className="text-sm font-medium title-work">
           {item.title}
         </p>
       </div>
