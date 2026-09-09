@@ -84,7 +84,6 @@ body {
 /* =========================
    SIDEBAR
 ========================= */
-
 .sidebar {
   width: 200px;
   background: #dcdcdc;
@@ -95,6 +94,49 @@ body {
   gap: 12px;
 
   border-right: 2px solid #999;
+}
+
+/* NAV */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+    .sidebar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center; /* center seluruh nav */
+    align-items: center;
+    border-right: none;
+    border-bottom: 2px solid #999;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    flex-wrap: nowrap;       /* paksa 1 baris */
+    justify-content: center; /* center buttons */
+    overflow-x: auto;        /* scroll kalau terlalu panjang */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-button {
+    flex: 0 0 auto;          /* jangan nge-shrink */
+  }
+  
+  .nav-list::-webkit-scrollbar {
+  display: none;       /* optional: sembunyikan scrollbar */
+}
+}
+
+.retro-art {
+  margin-top: auto;
+  width: 100%;
+  opacity: 0.8;
 }
 
 .nav-button {
@@ -117,6 +159,11 @@ body {
   color: white;
   box-shadow: inset 3px 3px 0px #000;
 }
+
+.profile-header-hi{
+  margin-top: 8px;
+}
+
 
 /* =========================
    CONTENT
@@ -450,4 +497,8 @@ body {
 
 .experience-title {
   margin-top: -10px;
+}
+
+.retro-img-sidebar{
+  margin-bottom: 60px;
 }

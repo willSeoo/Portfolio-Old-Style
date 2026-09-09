@@ -2,14 +2,15 @@ import profileImg from "../assets/me4.jpg";
 import React, { useState } from "react";
 
 export default function Profile() {
-  const [open, setOpen] = useState([]);
+  // 👇 default 0 = item pertama langsung kebuka
+  const [open, setOpen] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const toggle = (index) => {
-    if (open.includes(index)) {
-      setOpen(open.filter((i) => i !== index));
+    if (open === index) {
+      setOpen(null); // close kalau klik item yang sama
     } else {
-      setOpen([...open, index]);
+      setOpen(index); // buka yang diklik & otomatis tutup lainnya
     }
   };
 
@@ -57,7 +58,6 @@ export default function Profile() {
       {/* ================= HEADER ================= */}
       <div className="flex flex-col md:flex-row gap-8">
 
-        {/* IMAGE */}
         <div className="flex justify-center md:justify-start">
           <img
             src={profileImg}
@@ -66,19 +66,37 @@ export default function Profile() {
           />
         </div>
 
-        {/* TEXT */}
         <div className="flex-1">
-          <h1 className="md:text-3xl text-xl  font-bold mb-4">
-            Hey, I'm Will <span className="text-sm md:text-2xl">⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ</span>
+          <h1 className="md:text-3xl text-xl font-bold mb-4 profile-header-hi">
+            Hey, I'm Will{" "}
+            <span className="text-sm md:text-2xl">
+              ⎛⎝( ` ᢍ ´ )⎠⎞ᵐᵘʰᵃʰᵃ
+            </span>
           </h1>
 
-          <p className="text-neutral-600 leading-4 md:text-xl text-md  mt-2">
-            <span className="text-yellow-600">UI/UX – Product Designer</span> with a background in Graphic Design and Information Systems, combining visual sensibility with structured, systems-driven thinking. <span  className="text-yellow-600">Focused on design thinking, UX strategy, and delivering thoughtful digital experiences through research, problem framing, and iterative design.</span> Experienced in translating complex requirements into clear, user-centered interfaces while maintaining strong visual execution and consistency. Passionate about building products that are not only aesthetically refined, but also functional, scalable, and aligned with real user needs and business goals. also a Book lover ^⎚-⎚^.
+          <p className="text-neutral-600 leading-4 md:text-lg text-md mt-2">
+            <span className="text-yellow-600 font-semibold">
+              Im a UI/UX – Product Designer
+            </span>{" "}
+            with a background in Graphic Design and Information Systems,
+            combining visual sensibility with structured, systems-driven
+            thinking.{" "}
+            <span className="text-yellow-600">
+              Focused on design thinking, UX strategy, and delivering thoughtful
+              digital experiences through research, problem framing, and
+              iterative design.
+            </span>{" "}
+            Experienced in translating complex requirements into clear,
+            user-centered interfaces while maintaining strong visual execution
+            and consistency. Passionate about building products that are not
+            only aesthetically refined, but also functional, scalable, and
+            aligned with real user needs and business goals. Also a book lover
+            ^⎚-⎚^.
           </p>
         </div>
       </div>
 
-    <br />
+      <br />
 
       {/* ================= EXPERIENCE ================= */}
       <div className="experience-title">
@@ -89,16 +107,12 @@ export default function Profile() {
         {experiences.map((exp, index) => (
           <div key={index} className="mb-6 text-lg border-b pb-4">
 
-            {/* CLICK AREA */}
             <div
               onClick={() => toggle(index)}
               className="cursor-pointer hover:bg-neutral-100 transition px-2 py-2 rounded"
             >
-
-              {/* TOP ROW */}
               <div className="flex justify-between items-center">
 
-                {/* LEFT SIDE */}
                 <div>
                   <h3 className="font-semibold">
                     {exp.role}
@@ -108,30 +122,29 @@ export default function Profile() {
                   </p>
                 </div>
 
-                {/* RIGHT SIDE */}
                 <div className="flex items-center gap-6">
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-black font-bold">
                     {exp.year}
                   </span>
-
                 </div>
+
               </div>
             </div>
 
-           {/* DROPDOWN */}
-{open.includes(index) && (
-  <ul className="mt-4 pl-5 list-disc list-inside text-sm text-neutral-500 space-y-1.5">
-    {exp.points.map((point, i) => (
-      <li key={i} className="leading-relaxed">
-        {point}
-      </li>
-    ))}
-  </ul>
-)}
+            {/* DROPDOWN */}
+            {open === index && (
+              <ul className="mt-4 pl-5 list-disc list-inside text-sm text-neutral-500 space-y-1.5">
+                {exp.points.map((point, i) => (
+                  <li key={i} className="leading-relaxed">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
+
           </div>
         ))}
       </div>
-
 
       {/* ================= CONTACT ================= */}
       <div className="mt-12 border-t pt-6">
@@ -145,6 +158,7 @@ export default function Profile() {
           <a
             href="https://github.com/willSeoo"
             target="_blank"
+            rel="noopener noreferrer"
             className="hover:underline text-[#0000FF]"
           >
             GitHub
@@ -153,6 +167,7 @@ export default function Profile() {
           <a
             href="https://www.linkedin.com/"
             target="_blank"
+            rel="noopener noreferrer"
             className="hover:underline text-[#0000FF]"
           >
             LinkedIn
@@ -168,10 +183,9 @@ export default function Profile() {
         </div>
       </div>
 
-
       {/* COPY POPUP */}
       {copied && (
-        <div className="fixed bottom-6 right-6 bg-black text-white text-xs px-4 py-2 rounded shadow">
+        <div className="fixed bottom-6 right-6 bg-black text-white text-md px-4 py-2 rounded shadow">
           Email copied!
         </div>
       )}

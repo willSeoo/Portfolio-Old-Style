@@ -47,7 +47,7 @@ export default function Work({ setActive }) {
 
       <div className="mb-8">
         <h1 className="text-2xl font-bold mb-2">
-          Project Showcase
+          My Project
         </h1>
         <p className="text-md text-neutral-500">
           A collection of selected works.
